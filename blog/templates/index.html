@@ -1,0 +1,38 @@
+{% extends "header.html" %}
+
+{% block content %}
+<style>
+    .stock-action{min-width: 6rem}
+</style>
+
+<div class="row g-4">
+    <H1>Investment insights blog on 15/5/2025</H1>
+    {% for stock in stocks %}
+    <div class="col col-6">
+        <div class="card">
+            <div class="card-header">
+                {{ stock.symbol }} Inc. ({{ stock.symbol }})
+            </div>
+            <div class="card-body text-center">
+                <!--<canvas id="chart-{{ stock.symbol }}"></canvas>-->
+                <div class="">
+                    <a href="/stock/{{ stock.symbol }}">
+                        
+                        <img class="w-100" src="static/plots/prediction_insight_{{ stock.symbol }}.png" alt="{{ stock.symbol }}">
+                        </a>
+                </div>
+
+
+                <a href="/stock/{{ stock.symbol }}">
+                    <button class="btn {% if stock.action == 'BUY' %}btn-success{% elif stock.action == 'SELL' %}btn-danger{% else %}btn-warning{% endif %} mt-2 stock-action">{{ stock.action }}</button>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+<div class="disclaimer text-center container py-4">
+        <strong>The prediction is just for educational purpose and does not necessarily predict correct trends.</strong> 
+</div>
+{% endblock %}
+

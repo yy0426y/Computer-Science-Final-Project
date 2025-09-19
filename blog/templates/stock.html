@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <!-- Bootstrap 5 CSS -->
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Trends for - {{ symbol }}</title>
+    
+</head>
+<body>
+<!-- nav -->
+<nav class="container navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">Dashboard</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link {% if not symbol %}active{% endif %}" aria-current="page" href="../">Home</a>
+                </li>
+                {% for stock in stocks %}
+                <li class="nav-item">
+                    <a class="nav-link {% if stock.symbol == symbol %}active{% endif %}" aria-current="page"
+                       href="/stock/{{ stock.symbol }}">{{ stock.symbol }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- （Bootstrap 5） -->
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container container-fluid">
+        <a class="navbar-brand" href="#">{{ symbol }}</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="d-flex -justify-content-between align-items-center recommend-box">
+        <div class="form-control mr-3">{{ symbol }} Inc. ({{ symbol }}) Recommendation on 2025-05-15</div>
+        <button class="btn {% if action == 'BUY' %}btn-success{% elif action == 'SELL' %}btn-danger{% else %}btn-warning{% endif %} mt-2 stock-action">{{action}}</button>
+    </div>
+    <div class="row">
+        <div class="col">
+            <div class="advice card">
+                <div class="card-header">{{inter_pretation}}</div>
+                <div class="card-body">
+                {%if advice.prompt %}
+                <pre class="">{{advice.prompt}}</pre>
+                {% endif %}
+                <pre class="">{{advice.advice}}</pre></div>
+            </div>
+        </div>
+    </div>
+    <div class="row mt-3 chart-box">
+        <div class="col-md-8">
+            <div class="chart-container mb-3" style="">
+                <canvas id="chart-container"></canvas>
+            </div>
+            <div class="chart-container mb-3" style="">
+                <canvas id="rsi-chart"></canvas>
+            </div>
+            <div class="chart-container mb-3" style="">
+                <canvas id="macd-chart"></canvas>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card fundamental-ratio">
+                <div class="card-header">Fundamental Ratio</div>
+                <div class="card-body">
+                    <p><span class="title">PE</span>: {{tech_ind.PE}}</p>
+                    <p><span class="title">NetProf</span>: {{tech_ind.NP}}</p>
+                    <p><span class="title">Debt to Equity</span>: {{tech_ind.DTE}}</p>
+                    <p><span class="title">ROE</span>: {{tech_ind.ROE}}</p>
+                </div>
+            </div>
+            <div class="card mt-3">
+                <div class="card-header">Ticker Sentiment</div>
+                <div class="card-body">
+                    <div class="chart-container mt-3" style="">
+                        <canvas id="sentiment-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <!--  
+        <div class="advice">
+            {%if advice.prompt %}
+            <pre class="">{{advice.prompt}}</pre>
+            {% endif %}
+            <pre class="">{{advice.advice}}</pre>
+        </div>
+        -->
+        <div class="d-none">
+            <div class="loading" id="loading">loading</div>
+            <div class="error" id="error"></div>
+        </div>
+
+        <div class="d-none">
+            <div class="section-title">input summary</div>
+            <div id="input-summary"></div>
+        </div>
+
+        <div class="d-none">
+            <div class="section-title">poe promt</div>
+            <pre id="prompt"></pre>
+        </div>
+
+        <div class="d-none">
+            <div class="section-title">investment advice</div>
+            <div class="advice" id="advice"></div>
+        </div>
+    </div>
+    <div class="mb-5"></div>
+    <div class="disclaimer">
+        Disclaimer: The prediction is just for educational purpose and does not necessarily predict correct trends.
+    </div>
+</div>
+
+<!-- Bootstrap 5 JS + Popper + ECharts -->
+<script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/chart.js') }}"></script>
+<script>
+    window.SA = window.SA || {}; 
+    window.SA._symbol = "{{ symbol }}"; 
+    window.SA.DATA_DAYS = "{{data_days}}";
+</script>
+<script src="{{ url_for('static', filename='js/stock-charts.js') }}"></script>
+<div class="disclaimer text-center container py-4">
+        <strong>The prediction is just for educational purpose and does not necessarily predict correct trends.</strong> 
+</div>
+</body>
+</html>

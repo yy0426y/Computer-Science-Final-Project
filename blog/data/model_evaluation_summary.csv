@@ -1,0 +1,2 @@
+Training_Completed,Model_Architecture,Training_Samples,Validation_Samples,Test_Samples,Best_Validation_MAE,Test_MAE,Test_RMSE,Directional_Accuracy_Percent,Epochs_Trained,Stocks_Evaluated,Samples_Per_Stock,tech_corr_avg,fund_corr_avg,sentiment_corr_avg,top_correlated_features
+2025-09-11 19:32:52,Multi-layer LSTM with Technical & Fundamental Features,2166,564,1140,0.1415621042251587,0.2286524474620819,0.3045259683306595,51.763668430335095,42,6,190,0.4261,0.2236,0.3411,"{'SMA': 0.9844, 'ROE': 0.3508, 'Ticker_Sentiment': 0.3411, 'PE_Ratio': 0.3276}"

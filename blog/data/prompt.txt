@@ -1,0 +1,43 @@
+I've developed a hybrid LSTM model for stock prediction combining technical, fundamental, and sentiment analysis. Here are my key findings:
+
+**MODEL PERFORMANCE:**
+- Technical indicators correlation: {$tech_indic}
+- Fundamental ratios correlation: {$fundamental}
+- Sentiment analysis correlation: {$sentiment}
+- Top predictive features: {$top_correlated_features}
+
+**DATA ATTACHED:**
+1. Overall model accuracy by stock, data: {$file_model_evaluation}
+2. Actual vs predicted prices with error rates, data: {$file_detailed_stock_predictions}
+3. Current market features and indicators, data: {$file_hybrid_dataset_news}
+
+**REQUESTED OUTPUT FORMAT:**
+For each stock ({$stock_code}), provide:
+
+**[STOCK SYMBOL]**
+- **Recommendation:** [BUY/SELL/HOLD]
+- **Price Direction:** [Stock] is likely to [rise/fall/remain stable] by [X]%
+- **Confidence Level:** [High/Medium/Low] based on model accuracy
+- **Key Reasoning:** Based on SMA trend of [value], PE ratio at [value], ROE performance of [value]%, and sentiment score of [value]
+- **Risk Assessment:** [Conservative/Moderate/Aggressive] investment suitable
+- **Position Size:** Recommend [X]% of portfolio allocation
+
+**ANALYSIS REQUIREMENTS:**
+- Use actual data from attached CSVs
+- Reference specific SMA, PE, ROE, and sentiment values
+- Explain how top correlated features support each recommendation
+- Key Reasoning need to elaborate and explain for non technical user
+- Consider model accuracy levels when setting confidence
+- Provide clear entry/exit strategies
+
+**IMPORTANT: After providing the analysis, format your output as CSV data with these columns:**
+Stock_Symbol,Recommendation,Price_Direction,Predicted_Change_Percent,Confidence_Level,SMA_Value,PE_Ratio_Value,ROE_Value,Sentiment_Score,Risk_Assessment,Position_Size_Percent,Entry_Strategy,Exit_Strategy,Key_Reasoning
+
+**CSV OUTPUT REQUIREMENTS:**
+- Include headers row
+- Use actual values from the data
+- Format as comma-separated values ready for saving
+- No extra formatting or markdown in CSV section
+- Place CSV output in a code block for easy copying
+
+Please analyze the attached data and generate specific, actionable investment advice using this format for non technical user, followed by the structured CSV output for saving.
